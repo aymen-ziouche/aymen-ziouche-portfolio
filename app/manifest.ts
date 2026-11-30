@@ -7,7 +7,7 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Mobile and full-stack engineer in Annaba, Algeria.",
     start_url: "/",
     display: "standalone",
-    background_color: "#ff7a45",
+    background_color: "#1f8f8a",
     theme_color: "#f08a4b",
     icons: [
       { src: "/icon-192.png", sizes: "192x192", type: "image/png" },

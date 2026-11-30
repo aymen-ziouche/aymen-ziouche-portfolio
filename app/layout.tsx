@@ -1,23 +1,29 @@
-import type { Metadata } from "next";
-import { Ubuntu } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Bricolage_Grotesque } from "next/font/google";
 import "./globals.css";
-import { Providers } from "./providers";
 
-const ubuntu = Ubuntu({ subsets: ["latin"], weight: "400" });
+const display = Bricolage_Grotesque({
+  subsets: ["latin"],
+  axes: ["opsz", "wdth"],
+  variable: "--font-b",
+  display: "swap",
+});
 
+const title = "Aymen Ziouche | Mobile & full-stack engineer";
 const description =
-  "Aymen Ziouche is a Senior Flutter & mobile engineer from Annaba, Algeria. Former Senior Software Engineer at EasyA (1M+ downloads), building iOS & Android apps with Flutter, Firebase and native widgets.";
+  "Aymen Ziouche builds mobile apps and web products. Senior Flutter engineer, formerly at EasyA (1M+ downloads). Remote from Annaba, Algeria. Open to roles and client projects.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://ziouche.dev"),
-  title: "Aymen Ziouche | Senior Flutter & Mobile Engineer",
+  title,
   description,
   keywords: [
     "Aymen Ziouche",
-    "Ziouche Aymen",
     "Flutter developer",
     "Senior Flutter engineer",
     "Mobile engineer",
+    "Full-stack developer",
+    "Freelance app developer",
     "Algeria",
     "Annaba",
   ],
@@ -27,14 +33,11 @@ export const metadata: Metadata = {
     type: "profile",
     url: "https://ziouche.dev",
     siteName: "Aymen Ziouche",
-    title: "Aymen Ziouche | Senior Flutter & Mobile Engineer",
+    title,
     description,
+    images: [{ url: "/og.png", width: 1200, height: 630 }],
   },
-  twitter: {
-    card: "summary",
-    title: "Aymen Ziouche | Senior Flutter & Mobile Engineer",
-    description,
-  },
+  twitter: { card: "summary_large_image", title, description, images: ["/og.png"] },
   robots: { index: true, follow: true },
   icons: {
     icon: "/favicon.ico",
@@ -43,47 +46,29 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = { themeColor: "#f08a4b", viewportFit: "cover" };
+
 const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Aymen Ziouche",
   url: "https://ziouche.dev",
-  jobTitle: "Senior Flutter & Mobile Engineer",
+  jobTitle: "Senior Mobile & Full-stack Engineer",
   email: "mailto:aymen@ziouche.dev",
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Annaba",
-    addressCountry: "DZ",
-  },
-  sameAs: [
-    "https://github.com/aymen-ziouche",
-    "https://www.linkedin.com/in/aymen-ziouche",
-  ],
-  knowsAbout: ["Flutter", "Dart", "Firebase", "iOS", "Android", "Web3"],
+  address: { "@type": "PostalAddress", addressLocality: "Annaba", addressCountry: "DZ" },
+  sameAs: ["https://github.com/aymen-ziouche", "https://www.linkedin.com/in/aymen-ziouche"],
+  knowsAbout: ["Flutter", "Dart", "Firebase", "iOS", "Android", "Next.js", "SvelteKit", "TypeScript", "Postgres"],
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className="light bg-gradient-to-bl from-[#6A43C4] from-10% to-[#BC97FC] to-85% "
-      suppressHydrationWarning
-    >
-      <body
-        className={
-          ubuntu.className &&
-          "bg-gradient-to-bl from-[#6A43C4] from-10% to-[#BC97FC] to-85% "
-        }
-      >
+    <html lang="en" className={display.variable}>
+      <body>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
-        <Providers>{children}</Providers>
+        {children}
       </body>
     </html>
   );

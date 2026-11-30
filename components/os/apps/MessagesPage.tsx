@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { CV, EMAIL, WHATSAPP } from "@/lib/content";
+import { sendContact } from "@/lib/sendContact";
 
 type Msg = { from: "me" | "you"; text: string };
 type Step =
@@ -28,15 +29,6 @@ const flows: Record<string, Step[]> = {
     { ask: "What's your name?", kind: "text", key: "name", placeholder: "Your name" },
     { ask: "And an email I can reply to?", kind: "text", key: "email", placeholder: "you@business.com", type: "email" },
   ],
-};
-
-const labels: Record<string, string> = {
-  role: "Role",
-  type: "What",
-  about: "About it",
-  budget: "Budget",
-  name: "Name",
-  email: "Email",
 };
 
 export default function MessagesPage() {
@@ -115,14 +107,29 @@ export default function MessagesPage() {
     }
   };
 
-  const mailto = () => {
+  const [sending, setSending] = useState<"idle" | "sending" | "sent" | "failed">("idle");
+  const opened = useRef(Date.now());
+
+  const send = async () => {
+    setSending("sending");
     const hiring = answers.path === "I'm hiring";
-    const body = Object.entries(answers)
-      .filter(([k]) => k !== "path")
-      .map(([k, v]) => `${labels[k] ?? k}: ${v}`)
-      .join("\n");
-    const subject = hiring ? `A role for you: ${answers.role?.slice(0, 60) ?? ""}` : `New project from ${answers.name ?? ""}`;
-    return `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const result = await sendContact({
+      kind: hiring ? "role" : "project",
+      name: answers.name ?? "",
+      email: answers.email ?? "",
+      role: answers.role,
+      type: answers.type,
+      about: answers.about,
+      budget: answers.budget,
+      startedAt: opened.current,
+    });
+    if (result === "sent") {
+      setSending("sent");
+      setMsgs((m) => [...m, { from: "you", text: "Sent ✓" }]);
+      say(["Got it, it's in my inbox. Talk soon!"], () => {});
+    } else {
+      setSending("failed");
+    }
   };
 
   return (
@@ -159,9 +166,16 @@ export default function MessagesPage() {
         )}
         {done && (
           <li className="chat-done">
-            <a className="send" href={mailto()}>
-              Send to my inbox
-            </a>
+            {sending !== "sent" && (
+              <button className="send" onClick={send} disabled={sending === "sending"}>
+                {sending === "sending" ? "Sending…" : "Send to my inbox"}
+              </button>
+            )}
+            {sending === "failed" && (
+              <p className="chat-err">
+                It didn&apos;t go through. Email me at <a href={`mailto:${EMAIL}`}>{EMAIL}</a> instead.
+              </p>
+            )}
             <a href={WHATSAPP} target="_blank" rel="noopener noreferrer">
               Or message me on WhatsApp
             </a>

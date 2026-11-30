@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff5f3a"/>
+      <stop offset="1" stop-color="#ffa64d"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#14918b"/>
+      <stop offset="1" stop-color="#0a4a55"/>
+    </linearGradient>
+    <clipPath id="tile"><rect width="64" height="64" rx="15"/></clipPath>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect width="64" height="64" fill="url(#sky)"/>
+    <!-- sun just above the sea, behind the letter -->
+    <circle cx="32" cy="36" r="14" fill="#ffe7a1"/>
+    <rect y="47" width="64" height="17" fill="url(#sea)"/>
+    <path d="M10 53.5 H22 M42 53.5 H54 M26 58.5 H38" stroke="#ffe7a1" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+    <!-- the A, its crossbar cutting across the sun -->
+    <g stroke="#2a1430" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M32 10 L16 50 M32 10 L48 50" stroke-width="8"/>
+      <path d="M22.5 35.5 H41.5" stroke-width="6"/>
+    </g>
+  </g>
+</svg>

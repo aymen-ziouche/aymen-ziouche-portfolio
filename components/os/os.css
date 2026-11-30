@@ -1793,6 +1793,14 @@ button.w:active {
   color: var(--blue);
   font-weight: 600;
 }
+.chat-err {
+  color: #d93025;
+  font-size: 14px;
+  text-align: center;
+}
+.chat-done .send:disabled {
+  opacity: 0.7;
+}
 .chat-done .send {
   height: 50px;
   padding: 0 28px;

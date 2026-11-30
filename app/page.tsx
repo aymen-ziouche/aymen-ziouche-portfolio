@@ -1,11 +1,5 @@
-import OS from "@/components/os/OS";
-import SeoText from "@/components/SeoText";
+import DayPage from "@/components/day/DayPage";
 
 export default function Home() {
-  return (
-    <>
-      <SeoText />
-      <OS />
-    </>
-  );
+  return <DayPage />;
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import "./os.css";
 import { allApps, type App } from "@/lib/content";
 import Wallpaper from "./Wallpaper";
 import StatusBar, { type IslandState } from "./StatusBar";

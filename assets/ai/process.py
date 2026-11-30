@@ -17,6 +17,8 @@ walls = {
     "wall-night-wide": ("night-wide.jpeg", 2560),
     "wall-day-tall": ("day-tall.jpeg", 1200),
     "wall-night-tall": ("night-tall.jpeg", 1200),
+    "wall-dusk-wide": ("dusk-wide.jpeg", 2560),
+    "wall-dusk-tall": ("dusk-tall.jpeg", 1200),
 }
 for name, (f, w) in walls.items():
     im = Image.open(SRC / f).convert("RGB")

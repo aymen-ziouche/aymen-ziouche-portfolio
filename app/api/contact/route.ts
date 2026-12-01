@@ -1,10 +1,11 @@
 import { NextResponse } from "next/server";
 
 /**
- * Contact form endpoint. Emails the message to Aymen through Resend (https://resend.com).
+ * Contact form endpoint. Emails the message to Aymen: through Resend when RESEND_API_KEY is set,
+ * otherwise through FormSubmit, which needs no account (see viaFormSubmit below).
  *
  * Environment (set in Vercel → Project → Settings → Environment Variables):
- *   RESEND_API_KEY  required. Without it the endpoint answers 503 and the form shows the email/WhatsApp fallback.
+ *   RESEND_API_KEY  optional. Without it, messages go through FormSubmit.
  *   CONTACT_TO      where messages go. With Resend's test sender this must be the address the Resend account was made with.
  *   CONTACT_FROM    optional sender, e.g. "Portfolio <hello@ziouche.dev>" once ziouche.dev is verified in Resend.
  */
@@ -79,15 +80,16 @@ ${fields.map(([k, v]) => `<p style="margin:0 0 10px"><b>${esc(k)}</b><br>${esc(v
   // a copy in the server logs, so nothing is lost if email delivery fails
   console.log("[contact]", JSON.stringify({ kind, name, email, fields }));
 
+  const to = process.env.CONTACT_TO || "aymen@ziouche.dev";
   const key = process.env.RESEND_API_KEY;
-  if (!key) return NextResponse.json({ error: "not_configured" }, { status: 503 });
+  if (!key) return viaFormSubmit(to, { name, email, subject, fields });
 
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
     body: JSON.stringify({
       from: process.env.CONTACT_FROM || "Portfolio <onboarding@resend.dev>",
-      to: [process.env.CONTACT_TO || "aymen@ziouche.dev"],
+      to: [to],
       reply_to: email,
       subject,
       text,
@@ -100,4 +102,42 @@ ${fields.map(([k, v]) => `<p style="margin:0 0 10px"><b>${esc(k)}</b><br>${esc(v
     return NextResponse.json({ error: "send_failed" }, { status: 502 });
   }
   return NextResponse.json({ ok: true });
+}
+
+/**
+ * No-account delivery through FormSubmit (https://formsubmit.co). The very first message
+ * sent to an address triggers an "activate this form" email; after one click, messages
+ * arrive as normal emails with Reply-To set to the visitor.
+ */
+async function viaFormSubmit(
+  to: string,
+  m: { name: string; email: string; subject: string; fields: [string, string][] },
+) {
+  const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(to)}`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+      // FormSubmit ties a form to the site it's posted from
+      Origin: "https://ziouche.dev",
+      Referer: "https://ziouche.dev/",
+    },
+    body: JSON.stringify({
+      name: m.name,
+      email: m.email,
+      ...Object.fromEntries(m.fields),
+      _replyto: m.email,
+      _subject: m.subject,
+      _template: "table",
+      _captcha: "false",
+    }),
+  });
+  const data = (await res.json().catch(() => ({}))) as { success?: string | boolean; message?: string };
+  const ok = res.ok && String(data.success) === "true";
+  if (ok) return NextResponse.json({ ok: true });
+
+  console.error("[contact] formsubmit failed", res.status, JSON.stringify(data));
+  // not activated yet: let the visitor's email app take the message instead
+  if (/activat/i.test(data.message ?? "")) return NextResponse.json({ error: "not_configured" }, { status: 503 });
+  return NextResponse.json({ error: "send_failed" }, { status: 502 });
 }

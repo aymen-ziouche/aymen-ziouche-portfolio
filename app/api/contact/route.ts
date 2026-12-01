@@ -1,13 +1,11 @@
 import { NextResponse } from "next/server";
 
 /**
- * Contact form endpoint. Emails the message to Aymen: through Resend when RESEND_API_KEY is set,
- * otherwise through FormSubmit, which needs no account (see viaFormSubmit below).
- *
- * Environment (set in Vercel → Project → Settings → Environment Variables):
- *   RESEND_API_KEY  optional. Without it, messages go through FormSubmit.
- *   CONTACT_TO      where messages go. With Resend's test sender this must be the address the Resend account was made with.
- *   CONTACT_FROM    optional sender, e.g. "Portfolio <hello@ziouche.dev>" once ziouche.dev is verified in Resend.
+ * Contact form endpoint. Delivers each brief to Aymen through whichever channel is configured:
+ *   - ntfy push (no account): NTFY_TOPIC, a long random topic name. Subscribe to it in the ntfy app.
+ *   - email through Resend: RESEND_API_KEY, CONTACT_TO, optional CONTACT_FROM.
+ * With neither set it answers 503 and the home form falls back to the visitor's email app.
+ * Set these in Vercel → Project → Settings → Environment Variables.
  */
 
 export const runtime = "nodejs";
@@ -80,64 +78,62 @@ ${fields.map(([k, v]) => `<p style="margin:0 0 10px"><b>${esc(k)}</b><br>${esc(v
   // a copy in the server logs, so nothing is lost if email delivery fails
   console.log("[contact]", JSON.stringify({ kind, name, email, fields }));
 
-  const to = process.env.CONTACT_TO || "aymen@ziouche.dev";
+  const delivered: boolean[] = [];
+  const topic = process.env.NTFY_TOPIC;
+  if (topic) delivered.push(await viaNtfy(topic, { name, email, subject, text }));
   const key = process.env.RESEND_API_KEY;
-  if (!key) return viaFormSubmit(to, { name, email, subject, fields });
+  if (key) delivered.push(await viaResend(key, { email, subject, text, html }));
 
-  const res = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      from: process.env.CONTACT_FROM || "Portfolio <onboarding@resend.dev>",
-      to: [to],
-      reply_to: email,
-      subject,
-      text,
-      html,
-    }),
-  });
-
-  if (!res.ok) {
-    console.error("[contact] resend failed", res.status, await res.text());
-    return NextResponse.json({ error: "send_failed" }, { status: 502 });
-  }
+  if (!delivered.length) return NextResponse.json({ error: "not_configured" }, { status: 503 });
+  if (!delivered.some(Boolean)) return NextResponse.json({ error: "send_failed" }, { status: 502 });
   return NextResponse.json({ ok: true });
 }
 
-/**
- * No-account delivery through FormSubmit (https://formsubmit.co). The very first message
- * sent to an address triggers an "activate this form" email; after one click, messages
- * arrive as normal emails with Reply-To set to the visitor.
- */
-async function viaFormSubmit(
-  to: string,
-  m: { name: string; email: string; subject: string; fields: [string, string][] },
-) {
-  const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(to)}`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Accept: "application/json",
-      // FormSubmit ties a form to the site it's posted from
-      Origin: "https://ziouche.dev",
-      Referer: "https://ziouche.dev/",
-    },
-    body: JSON.stringify({
-      name: m.name,
-      email: m.email,
-      ...Object.fromEntries(m.fields),
-      _replyto: m.email,
-      _subject: m.subject,
-      _template: "table",
-      _captcha: "false",
-    }),
-  });
-  const data = (await res.json().catch(() => ({}))) as { success?: string | boolean; message?: string };
-  const ok = res.ok && String(data.success) === "true";
-  if (ok) return NextResponse.json({ ok: true });
+/** Push notification through ntfy.sh. The topic name is the secret: anyone who knows it can read the messages. */
+async function viaNtfy(topic: string, m: { name: string; email: string; subject: string; text: string }) {
+  const reply = `mailto:${m.email}?subject=${encodeURIComponent(`Re: ${m.subject}`)}`;
+  try {
+    const res = await fetch("https://ntfy.sh/", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      signal: AbortSignal.timeout(8000),
+      body: JSON.stringify({
+        topic,
+        title: m.subject,
+        message: m.text,
+        tags: ["incoming_envelope"],
+        priority: 4,
+        click: reply,
+        actions: [{ action: "view", label: `Reply to ${m.name}`.slice(0, 40), url: reply }],
+      }),
+    });
+    if (!res.ok) console.error("[contact] ntfy failed", res.status, await res.text());
+    return res.ok;
+  } catch (e) {
+    console.error("[contact] ntfy error", String(e));
+    return false;
+  }
+}
 
-  console.error("[contact] formsubmit failed", res.status, JSON.stringify(data));
-  // not activated yet: let the visitor's email app take the message instead
-  if (/activat/i.test(data.message ?? "")) return NextResponse.json({ error: "not_configured" }, { status: 503 });
-  return NextResponse.json({ error: "send_failed" }, { status: 502 });
+async function viaResend(key: string, m: { email: string; subject: string; text: string; html: string }) {
+  try {
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+      signal: AbortSignal.timeout(8000),
+      body: JSON.stringify({
+        from: process.env.CONTACT_FROM || "Portfolio <onboarding@resend.dev>",
+        to: [process.env.CONTACT_TO || "aymen@ziouche.dev"],
+        reply_to: m.email,
+        subject: m.subject,
+        text: m.text,
+        html: m.html,
+      }),
+    });
+    if (!res.ok) console.error("[contact] resend failed", res.status, await res.text());
+    return res.ok;
+  } catch (e) {
+    console.error("[contact] resend error", String(e));
+    return false;
+  }
 }

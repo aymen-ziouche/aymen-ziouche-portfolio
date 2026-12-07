@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./barbiers.css";
 import ApercuForm from "./ApercuForm";
 
-const title = "Site pour barbier dès 390 € · livré en 7 jours | Aymen Ziouche";
+const title = "Site pour barbier dès 149 € · livré en 7 jours | Aymen Ziouche";
 const description =
-  "Site internet pour barbershop : vos prix, vos photos, vos avis Google et un rappel automatique « ça fait 20 jours ». Livré en 7 jours, dès 390 €. Aperçu gratuit.";
+  "Site internet pour barbershop : vos prix, vos photos, vos horaires et un bouton de réservation. Livré en 7 jours, dès 149 €. Aperçu gratuit.";
 
 export const metadata: Metadata = {
   title,
@@ -18,34 +18,34 @@ const packs = [
   {
     name: "Essentiel",
     line: "Être trouvé",
-    price: "390 €",
-    month: "puis 29 €/mois",
-    alt: "ou 59 €/mois sans frais de départ",
-    items: ["Site une page, rapide sur mobile", "Prix, photos, horaires, plan", "Bouton WhatsApp ou RDV", "Fiche Google remise à neuf", "Carte QR pour les avis"],
+    price: "149 €",
+    month: "puis 15 €/mois",
+    alt: "ou 29 €/mois sans frais de départ",
+    items: ["Site une page, rapide sur mobile", "Vos prix repris de Planity ou Treatwell", "Photos, horaires, plan", "Bouton WhatsApp ou RDV", "Nom de domaine compris"],
   },
   {
     name: "Pro",
-    line: "Être réservé",
-    price: "790 €",
-    month: "puis 59 €/mois",
-    alt: "ou 99 €/mois sans frais de départ",
-    items: ["Tout l’Essentiel, sur plusieurs pages", "Demandes de RDV sur votre WhatsApp", "Demande d’avis Google après chaque coupe", "Rappel « ça fait 20 jours » à vos clients", "1 publication Google par mois"],
+    line: "Site + Google",
+    price: "249 €",
+    month: "puis 25 €/mois",
+    alt: "ou 39 €/mois sans frais de départ",
+    items: ["Tout l’Essentiel", "Fiche Google remise à neuf", "Version anglaise pour les touristes", "1 publication Google par mois", "Prix et photos mis à jour chaque mois"],
     hot: true,
   },
   {
-    name: "Signature",
+    name: "Sur mesure",
     line: "Se démarquer",
-    price: "dès 1 190 €",
-    month: "puis 79 €/mois",
-    alt: "design unique, animé, sur mesure",
-    items: ["Tout le pack Pro", "Site sur mesure, unique dans votre quartier", "Photos retouchées", "Version anglais ou arabe"],
+    price: "dès 490 €",
+    month: "puis 25 €/mois",
+    alt: "design unique, sur plusieurs pages",
+    items: ["Tout le pack Pro", "Site unique dans votre quartier", "Page équipe et galerie", "Photos retouchées"],
   },
 ];
 
 const faq = [
-  ["J’ai déjà Planity ou Booksy.", "On le garde : le bouton de réservation renvoie vers votre page Planity. Le site, c’est votre vitrine à vous, à votre nom, que Google met en avant. Et Planity ne relance pas vos clients au bout de 20 jours."],
+  ["J’ai déjà Planity ou Booksy.", "On le garde : le bouton de réservation renvoie vers votre page Planity. Le site, c’est votre vitrine à vous, à votre nom, que Google met en avant. Et vos clients vous trouvent sur Google à votre nom, pas au milieu des salons concurrents."],
   ["Instagram, ça ne suffit pas ?", "Instagram, c’est pour ceux qui vous connaissent déjà. Les nouveaux clients tapent « barbier + quartier » sur Google. Sans site, ils ne voient que votre fiche, à côté de celles de vos voisins."],
-  ["Vous travaillez d’où ?", "D’Algérie, à distance. Tout se fait sur WhatsApp et au téléphone. Mon frère est barbier à Paris : son salon est le premier à utiliser l’outil d’avis et de rappels."],
+  ["Vous travaillez d’où ?", "D’Algérie, à distance. Tout se fait sur WhatsApp et au téléphone. Mon frère est barbier à Paris : c’est avec lui que je teste chaque site."],
   ["Comment je paie ?", "50 % au départ par virement, 50 % à la mise en ligne. Puis la mensualité par virement permanent. Payé à l’année : 2 mois offerts."],
   ["Et si j’arrête ?", "Sans engagement si vous avez payé la création, 1 mois de préavis. Le nom de domaine est à votre nom : vous le gardez, avec vos textes et vos photos."],
   ["C’est quoi l’aperçu gratuit ?", "Je prépare la page d’accueil de votre futur site avec vos vraies photos et votre fiche Google. Vous la regardez sur votre téléphone. Si elle ne vous plaît pas, vous ne payez rien."],
@@ -66,8 +66,8 @@ export default function Barbiers() {
             <em> Ils tombent sur vos voisins.</em>
           </h1>
           <p>
-            Un site à votre nom, vos prix, vos photos, vos avis Google, et un petit rappel automatique
-            « ça fait 20 jours » pour que vos clients reviennent. Livré en 7 jours, dès 390 €.
+            Un site à votre nom avec vos vrais prix, vos photos, vos horaires et un bouton pour réserver.
+            Livré en 7 jours, dès 149 €.
           </p>
           <div className="bb-ctas">
             <a href="#apercu" className="bb-btn">Recevoir mon aperçu gratuit</a>
@@ -102,7 +102,7 @@ export default function Barbiers() {
       <section className="bb-three">
         <div><h2>Être trouvé</h2><p>Votre site et votre fiche Google remis à neuf : prix, horaires, photos, itinéraire. Le client qui cherche « barbier + quartier » vous voit en premier.</p></div>
         <div><h2>Être réservé</h2><p>Un bouton WhatsApp ou Planity partout. Les demandes arrivent sur votre téléphone, sans application à installer.</p></div>
-        <div><h2>Faire revenir</h2><p>Après la coupe, le client reçoit le lien pour laisser un avis. 20 jours plus tard : « ça pousse ? on vous attend ». Les fidèles reviennent plus souvent.</p></div>
+        <div><h2>Parler aux touristes</h2><p>Une version anglaise de votre site et de votre fiche. Le visiteur qui cherche « barber near me » comprend vos prix et réserve sans hésiter.</p></div>
       </section>
 
       <section className="bb-prix" id="prix">
@@ -120,7 +120,7 @@ export default function Barbiers() {
             </article>
           ))}
         </div>
-        <p className="bb-small">Options : carte des prix QR 90 € · logo 150 € · langue en plus 120 €. Nom de domaine compris la 1re année. Payé à l’année : 2 mois offerts.</p>
+        <p className="bb-small">Options : logo 90 € · langue en plus 60 € · retouche de 20 photos 40 €. Nom de domaine compris. Payé à l’année : 2 mois offerts.</p>
       </section>
 
       <section className="bb-steps">
@@ -138,8 +138,8 @@ export default function Barbiers() {
           <h2 className="bb-h">Qui fait votre site</h2>
           <p>
             Je m’appelle Aymen. Je développe des applications depuis des années, dont une utilisée par plus d’un million de
-            personnes chez EasyA. Mon frère est barbier à Paris : c’est en l’écoutant que j’ai construit Rekut, l’outil d’avis
-            Google et de rappels « 20 jours » inclus dans le pack Pro.
+            personnes chez EasyA. Mon frère est barbier à Paris : c’est en l’écoutant que j’ai compris ce qu’un salon attend
+            de son site. Des prix clairs, des photos, un bouton pour réserver.
           </p>
           <p><a href="https://ziouche.dev">Mon portfolio</a></p>
         </div>

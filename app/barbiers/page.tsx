@@ -94,7 +94,8 @@ const faq = [
   ["Instagram, ça ne suffit pas ?", "Instagram, c’est pour ceux qui vous connaissent déjà. Les nouveaux clients tapent « barbier + quartier » sur Google. Sans site, ils ne voient que votre fiche, à côté de celles de vos voisins."],
   ["Rekut Comptoir, il me faut quoi ?", "Une tablette ou un vieux téléphone posé au comptoir, avec internet. Rien à installer : je le prépare avec vos barbiers, leur pourcentage et vos prix. Rekut note les prestations, pas les paiements : votre caisse ne change pas."],
   ["Les barbiers voient les chiffres des autres ?", "Non. La tablette reste bloquée sur l’écran du comptoir. Le carnet, les totaux et la paie s’ouvrent avec votre code à vous."],
-  ["Vous travaillez d’où ?", "D’Algérie, à distance. Tout se fait sur WhatsApp et au téléphone. Mon frère est barbier à Paris : c’est avec lui que je teste chaque site et la tablette."],
+  ["Vous travaillez d’où ?", "D’Algérie, à distance. Tout se fait par écrit sur WhatsApp, quand vous avez un moment entre deux clients. Mon frère est barbier à Paris : c’est avec lui que je teste chaque site et la tablette."],
+  ["On peut se parler en quelle langue ?", "Français, arabe ou anglais, par messages WhatsApp. Pas besoin de bloquer un rendez-vous : vous répondez quand vous avez le temps, et tout reste écrit (prix, choix, délais)."],
   ["Comment je paie ?", "50 % au départ par virement, 50 % à la mise en ligne. Puis la mensualité par virement permanent. Payé à l’année : 2 mois offerts."],
   ["Et si j’arrête ?", "Sans engagement si vous avez payé la création, 1 mois de préavis. Le nom de domaine est à votre nom : vous le gardez, avec vos textes et vos photos."],
   ["C’est quoi l’aperçu gratuit ?", "Je prépare la page d’accueil de votre futur site avec vos vraies photos et votre fiche Google. Vous la regardez sur votre téléphone. Si elle ne vous plaît pas, vous ne payez rien."],
@@ -319,7 +320,7 @@ export default function Barbiers() {
         <h2 className="bb-h">Comment ça se passe</h2>
         <ol>
           <li><b>Aperçu gratuit</b><span>Je prépare votre page d’accueil avec vos photos. Vous regardez, sans engagement.</span></li>
-          <li><b>Appel de 10 minutes</b><span>On choisit la formule. Acompte de 50 %, vous m’envoyez vos prix, vos photos et vos barbiers sur WhatsApp.</span></li>
+          <li><b>On choisit la formule</b><span>Par messages WhatsApp, à votre rythme. Acompte de 50 %, vous m’envoyez vos prix, vos photos et vos barbiers sur WhatsApp.</span></li>
           <li><b>7 jours</b><span>Première version en ligne, deux séries de retouches comprises. Avec Pro ou Signature, la tablette est prête avec vos barbiers et vos prix.</span></li>
           <li><b>En ligne</b><span>Solde à la mise en ligne. Ensuite je m’occupe de tout : hébergement, domaine, modifications.</span></li>
         </ol>

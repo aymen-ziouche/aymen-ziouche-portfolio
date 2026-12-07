@@ -25,20 +25,20 @@ const packs = [
   },
   {
     name: "Pro",
-    line: "Site + Google",
+    line: "Site + comptoir",
     price: "249 €",
     month: "puis 25 €/mois",
     alt: "ou 39 €/mois sans frais de départ",
-    items: ["Tout l’Essentiel", "Fiche Google remise à neuf", "Version anglaise pour les touristes", "1 publication Google par mois", "Prix et photos mis à jour chaque mois"],
+    items: ["Tout l’Essentiel", "Rekut Comptoir : la tablette qui remplace le cahier", "Paie de chaque barbier calculée", "Fiche Google remise à neuf", "Version anglaise pour les touristes", "1 publication Google par mois", "Prix et photos mis à jour chaque mois"],
     hot: true,
   },
   {
-    name: "Sur mesure",
-    line: "Se démarquer",
+    name: "Signature",
+    line: "Site + comptoir + fidélité",
     price: "dès 490 €",
     month: "puis 25 €/mois",
     alt: "design unique, sur plusieurs pages",
-    items: ["Tout le pack Pro", "Site unique dans votre quartier", "Page équipe et galerie", "Photos retouchées"],
+    items: ["Tout le pack Pro", "Site pro unique, sur plusieurs pages", "Carte de fidélité pour vos clients", "Page équipe et galerie", "Photos retouchées"],
   },
 ];
 
@@ -48,6 +48,7 @@ const faq = [
   ["Vous travaillez d’où ?", "D’Algérie, à distance. Tout se fait sur WhatsApp et au téléphone. Mon frère est barbier à Paris : c’est avec lui que je teste chaque site."],
   ["Comment je paie ?", "50 % au départ par virement, 50 % à la mise en ligne. Puis la mensualité par virement permanent. Payé à l’année : 2 mois offerts."],
   ["Et si j’arrête ?", "Sans engagement si vous avez payé la création, 1 mois de préavis. Le nom de domaine est à votre nom : vous le gardez, avec vos textes et vos photos."],
+  ["Rekut Comptoir, il me faut quoi ?", "Une tablette ou un vieux téléphone posé au comptoir, avec internet. Rekut note les prestations, pas les paiements : votre caisse ne change pas."],
   ["C’est quoi l’aperçu gratuit ?", "Je prépare la page d’accueil de votre futur site avec vos vraies photos et votre fiche Google. Vous la regardez sur votre téléphone. Si elle ne vous plaît pas, vous ne payez rien."],
 ];
 
@@ -103,6 +104,38 @@ export default function Barbiers() {
         <div><h2>Être trouvé</h2><p>Votre site et votre fiche Google remis à neuf : prix, horaires, photos, itinéraire. Le client qui cherche « barbier + quartier » vous voit en premier.</p></div>
         <div><h2>Être réservé</h2><p>Un bouton WhatsApp ou Planity partout. Les demandes arrivent sur votre téléphone, sans application à installer.</p></div>
         <div><h2>Parler aux touristes</h2><p>Une version anglaise de votre site et de votre fiche. Le visiteur qui cherche « barber near me » comprend vos prix et réserve sans hésiter.</p></div>
+      </section>
+
+      <section className="bb-rekut" id="comptoir">
+        <div className="bb-rk-txt">
+          <p className="bb-kick">Inclus dans Pro et Signature</p>
+          <h2 className="bb-h">Rekut Comptoir. Fini le cahier.</h2>
+          <p>
+            Une tablette au comptoir. Après chaque client, le barbier touche son nom, puis ce qu’il a fait : les prix sont
+            déjà dedans. Vous voyez le chiffre de chaque barbier et sa part, au jour, à la semaine, au mois.
+          </p>
+          <ul>
+            <li>Trois secondes par client, sans rien taper</li>
+            <li>Le % de chaque barbier, sa paie calculée</li>
+            <li>Les barbiers ne voient que l’écran du comptoir : le reste est protégé par votre code</li>
+          </ul>
+          <a href="https://rekut-app.vercel.app/demo" className="bb-btn" target="_blank" rel="noopener">Essayer la démo</a>
+        </div>
+        <div className="bb-tab" aria-hidden="true">
+          <div className="bb-tab-scr">
+            <p className="bb-tab-k">2 / 2 · Yanis</p>
+            <p className="bb-tab-q">Qu’est-ce que tu as fait ?</p>
+            <div className="bb-tab-grid">
+              <span>Coupe<b>18 €</b></span>
+              <span className="on">Coupe + barbe<b>25 €</b></span>
+              <span>Dégradé<b>20 €</b></span>
+              <span>Barbe<b>12 €</b></span>
+              <span className="on">Contours<b>8 €</b></span>
+              <span>Sourcils<b>5 €</b></span>
+            </div>
+            <div className="bb-tab-bar"><span>33 €</span><em>Valider</em></div>
+          </div>
+        </div>
       </section>
 
       <section className="bb-prix" id="prix">

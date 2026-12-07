@@ -83,7 +83,30 @@ body:has(.bb){background:var(--paper,#fff8ee);color:#111317}
 .bb-errm{color:var(--red);font-weight:700}
 .bb-foot{padding:28px 20px 48px;border-top:2px solid var(--ink);font-size:14px;text-align:center}
 
+.bb-rekut{background:var(--ink);color:#fff;border-bottom:2px solid var(--ink);padding:64px 20px;display:grid;gap:40px;align-items:center}
+.bb-rekut .bb-h{color:#fff}
+.bb-kick{display:inline-block;background:var(--mint);color:var(--ink);font-weight:800;font-size:13px;padding:5px 10px;border-radius:6px;margin-bottom:16px}
+.bb-rk-txt>p{font-size:19px;max-width:46ch}
+.bb-rk-txt ul{list-style:none;margin:20px 0 28px;display:grid;gap:8px}
+.bb-rk-txt li{padding-left:26px;position:relative}
+.bb-rk-txt li::before{content:"✂";position:absolute;left:0;color:var(--red)}
+.bb-rekut .bb-btn{background:var(--red);border-color:#fff}
+.bb-rekut .bb-btn:hover{box-shadow:4px 4px 0 #fff}
+.bb-tab{background:#05081c;border:2px solid #fff;border-radius:28px;padding:14px;transform:rotate(-2deg);box-shadow:8px 8px 0 var(--red)}
+.bb-tab-scr{background:#0b1030;border-radius:16px;padding:16px;position:relative;overflow:hidden}
+.bb-tab-scr::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:repeating-linear-gradient(-45deg,var(--red) 0 7px,#fff 0 11px,var(--blue) 0 18px,#fff 0 22px)}
+.bb-tab-k{color:#ffb938;font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-top:4px}
+.bb-tab-q{font-family:var(--display);font-weight:800;font-size:26px;line-height:1;margin:4px 0 12px;text-transform:uppercase}
+.bb-tab-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bb-tab-grid span{display:grid;gap:8px;background:#161c45;border-radius:12px;padding:10px;font-size:13px;font-weight:700}
+.bb-tab-grid b{font-family:var(--display);font-size:22px;line-height:1}
+.bb-tab-grid .on{background:#fff;color:#0b1030;box-shadow:inset 0 0 0 3px var(--blue)}
+.bb-tab-bar{margin-top:12px;display:flex;justify-content:space-between;align-items:center;background:#ffb938;color:#0b1030;border-radius:12px;padding:8px 8px 8px 14px}
+.bb-tab-bar span{font-family:var(--display);font-weight:800;font-size:28px}
+.bb-tab-bar em{font-style:normal;font-weight:800;background:#19c2b4;padding:10px 18px;border-radius:10px}
+
 @media(min-width:900px){
+ .bb-rekut{grid-template-columns:1.1fr 1fr;padding:88px 48px}
  .bb-hero{grid-template-columns:1.15fr 1fr;padding:80px 48px;align-items:center}
  .bb-three{grid-template-columns:repeat(3,1fr)}
  .bb-three>div{border-top:0;border-left:2px solid var(--ink);padding:48px 36px}

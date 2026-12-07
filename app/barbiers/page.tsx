@@ -51,7 +51,8 @@ const packs: Pack[] = [
     items: [
       "Rekut : le cahier du salon, sur tablette ou sur le téléphone de chaque barbier",
       "La paie de chaque barbier calculée : pourcentage, salaire ou location de fauteuil",
-      "Vos charges, ce qui reste au salon, et les PDF pour le comptable",
+      "Ventes de produits et pourboires notés, vos charges, ce qui reste au salon",
+      "Le bilan du mois en PDF le 1er, pour vous et le comptable",
       "Votre fiche Google remise à neuf",
       "Le site en anglais pour les touristes",
     ],
@@ -83,6 +84,7 @@ const table: [string, string | boolean, string | boolean, string | boolean][] = 
   ["Fiche Google remise à neuf", false, true, true],
   ["Rekut : carnet sur tablette ou téléphones", false, true, true],
   ["Paie calculée (%, salaire, location)", false, true, true],
+  ["Ventes de produits (cire, huile…) + commission", false, true, true],
   ["Charges, résultat, PDF pour le comptable", false, true, true],
   ["Page équipe + galerie", false, false, true],
   ["Photos retouchées", false, false, true],
@@ -96,7 +98,7 @@ const faq = [
   ["Instagram, ça ne suffit pas ?", "Instagram, c’est pour ceux qui vous connaissent déjà. Les nouveaux clients tapent « barbier + quartier » sur Google. Sans site, ils ne voient que votre fiche, à côté de celles de vos voisins."],
   ["Rekut, il me faut quoi ?", "Une tablette ou un vieux téléphone posé au comptoir. Pas de tablette ? Chaque barbier note ses clients sur son propre téléphone, avec son accès à lui. Rien à installer : je prépare vos barbiers, leur paie (pourcentage, salaire ou location de fauteuil) et vos prix. Rekut note les prestations, pas les paiements : votre caisse ne change pas."],
   ["Les barbiers voient les chiffres des autres ?", "Non. Sur son téléphone, chaque barbier ne voit que ses clients et ses chiffres. La tablette reste bloquée sur l’écran du comptoir. Le carnet, la paie, les charges et les rapports s’ouvrent avec votre code à vous, et vous retirez un accès en un geste."],
-  ["Et mon comptable ?", "Chaque mois, Rekut sort un PDF : chiffre par jour avec la TVA, paie de chaque barbier, charges, ce qui reste au salon. Aussi en fichier Excel. Une fiche par barbier, à signer, si vous voulez."],
+  ["Et mon comptable ?", "Le 1er de chaque mois, le bilan est prêt en PDF : chiffre par jour avec la TVA, produits vendus, paie de chaque barbier, charges, ce qui reste au salon. Aussi en fichier Excel. Une fiche par barbier, à signer, si vous voulez."],
   ["Vous travaillez d’où ?", "D’Algérie, à distance. Tout se fait par écrit sur WhatsApp, quand vous avez un moment entre deux clients. Mon frère est barbier à Paris : c’est avec lui que je teste chaque site et la tablette."],
   ["On peut se parler en quelle langue ?", "Français, arabe ou anglais, par messages WhatsApp. Pas besoin de bloquer un rendez-vous : vous répondez quand vous avez le temps, et tout reste écrit (prix, choix, délais)."],
   ["Comment je paie ?", "50 % au départ par virement, 50 % à la mise en ligne. Puis la mensualité par virement permanent. Payé à l’année : 2 mois offerts."],
@@ -241,7 +243,8 @@ export default function Barbiers() {
               <li>Après chaque client, le barbier touche ce qu’il a fait. Trois secondes. Sur la tablette du comptoir ou sur son téléphone.</li>
               <li>Pourcentage, salaire avec prime ou location de fauteuil : la paie de chacun est calculée.</li>
               <li>Loyer, électricité, produits : vous voyez ce qui reste vraiment au salon, TVA mise de côté.</li>
-              <li>Un PDF par mois pour le comptable. Chaque barbier ne voit que ses chiffres.</li>
+              <li>Cire, huile, shampoing : la vente va au salon, le barbier touche sa commission. Le pourboire reste à lui.</li>
+              <li>Le bilan du mois en PDF le 1er. Chaque barbier ne voit que ses chiffres.</li>
             </ul>
             <a href="https://rekut-app.vercel.app/demo" className="bb-btn bb-red" target="_blank" rel="noopener">Essayer la démo</a>
           </article>

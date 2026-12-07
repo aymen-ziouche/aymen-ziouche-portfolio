@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./barbiers.css";
 import ApercuForm from "./ApercuForm";
 
-const title = "Site pour barbier dès 149 € + tablette de comptoir | Aymen Ziouche";
+const title = "Site pour barbier dès 149 € + Rekut, le carnet et la paie du salon | Aymen Ziouche";
 const description =
-  "Site internet pour barbershop livré en 7 jours, dès 149 €. En plus : Rekut Comptoir, la tablette qui remplace le cahier et calcule la paie des barbiers, et une carte de fidélité. Aperçu gratuit.";
+  "Site internet pour barbershop livré en 7 jours, dès 149 €. En plus : Rekut, qui remplace le cahier, calcule la paie des barbiers et prépare les PDF pour le comptable, et une carte de fidélité. Aperçu gratuit.";
 
 export const metadata: Metadata = {
   title,
@@ -43,14 +43,15 @@ const packs: Pack[] = [
   },
   {
     name: "Pro",
-    line: "Votre site + votre comptoir",
+    line: "Votre site + votre carnet de salon",
     price: "249 €",
     month: "puis 25 € par mois",
     alt: "ou 39 € par mois sans frais de départ",
     base: "Tout l’Essentiel, plus :",
     items: [
-      "Rekut Comptoir : la tablette qui remplace le cahier",
-      "Le chiffre et la paie de chaque barbier, calculés",
+      "Rekut : le cahier du salon, sur tablette ou sur le téléphone de chaque barbier",
+      "La paie de chaque barbier calculée : pourcentage, salaire ou location de fauteuil",
+      "Vos charges, ce qui reste au salon, et les PDF pour le comptable",
       "Votre fiche Google remise à neuf",
       "Le site en anglais pour les touristes",
     ],
@@ -58,7 +59,7 @@ const packs: Pack[] = [
   },
   {
     name: "Signature",
-    line: "Site pro + comptoir + fidélité",
+    line: "Site pro + Rekut + fidélité",
     price: "dès 490 €",
     month: "puis 25 € par mois",
     alt: "devis selon le nombre de pages",
@@ -80,8 +81,9 @@ const table: [string, string | boolean, string | boolean, string | boolean][] = 
   ["Nom de domaine + hébergement", true, true, true],
   ["Prix et horaires changés sur message", true, true, true],
   ["Fiche Google remise à neuf", false, true, true],
-  ["Rekut Comptoir (tablette + carnet)", false, true, true],
-  ["Paie de chaque barbier calculée", false, true, true],
+  ["Rekut : carnet sur tablette ou téléphones", false, true, true],
+  ["Paie calculée (%, salaire, location)", false, true, true],
+  ["Charges, résultat, PDF pour le comptable", false, true, true],
   ["Page équipe + galerie", false, false, true],
   ["Photos retouchées", false, false, true],
   ["Carte de fidélité clients", false, false, true],
@@ -92,8 +94,9 @@ const table: [string, string | boolean, string | boolean, string | boolean][] = 
 const faq = [
   ["J’ai déjà Planity ou Booksy.", "On le garde : le bouton Réserver renvoie vers votre page Planity. Le site, c’est votre vitrine à vous, à votre nom. Sur Google, vos clients vous trouvent à votre nom, pas au milieu des salons concurrents."],
   ["Instagram, ça ne suffit pas ?", "Instagram, c’est pour ceux qui vous connaissent déjà. Les nouveaux clients tapent « barbier + quartier » sur Google. Sans site, ils ne voient que votre fiche, à côté de celles de vos voisins."],
-  ["Rekut Comptoir, il me faut quoi ?", "Une tablette ou un vieux téléphone posé au comptoir, avec internet. Rien à installer : je le prépare avec vos barbiers, leur pourcentage et vos prix. Rekut note les prestations, pas les paiements : votre caisse ne change pas."],
-  ["Les barbiers voient les chiffres des autres ?", "Non. La tablette reste bloquée sur l’écran du comptoir. Le carnet, les totaux et la paie s’ouvrent avec votre code à vous."],
+  ["Rekut, il me faut quoi ?", "Une tablette ou un vieux téléphone posé au comptoir. Pas de tablette ? Chaque barbier note ses clients sur son propre téléphone, avec son accès à lui. Rien à installer : je prépare vos barbiers, leur paie (pourcentage, salaire ou location de fauteuil) et vos prix. Rekut note les prestations, pas les paiements : votre caisse ne change pas."],
+  ["Les barbiers voient les chiffres des autres ?", "Non. Sur son téléphone, chaque barbier ne voit que ses clients et ses chiffres. La tablette reste bloquée sur l’écran du comptoir. Le carnet, la paie, les charges et les rapports s’ouvrent avec votre code à vous, et vous retirez un accès en un geste."],
+  ["Et mon comptable ?", "Chaque mois, Rekut sort un PDF : chiffre par jour avec la TVA, paie de chaque barbier, charges, ce qui reste au salon. Aussi en fichier Excel. Une fiche par barbier, à signer, si vous voulez."],
   ["Vous travaillez d’où ?", "D’Algérie, à distance. Tout se fait par écrit sur WhatsApp, quand vous avez un moment entre deux clients. Mon frère est barbier à Paris : c’est avec lui que je teste chaque site et la tablette."],
   ["On peut se parler en quelle langue ?", "Français, arabe ou anglais, par messages WhatsApp. Pas besoin de bloquer un rendez-vous : vous répondez quand vous avez le temps, et tout reste écrit (prix, choix, délais)."],
   ["Comment je paie ?", "50 % au départ par virement, 50 % à la mise en ligne. Puis la mensualité par virement permanent. Payé à l’année : 2 mois offerts."],
@@ -123,8 +126,8 @@ export default function Barbiers() {
             <em> Ils tombent sur vos voisins.</em>
           </h1>
           <p>
-            Je fais le site de votre salon en 7 jours, dès 149 €. Et pour aller plus loin : une tablette au comptoir qui
-            remplace le cahier, puis une carte de fidélité.
+            Je fais le site de votre salon en 7 jours, dès 149 €. Et pour aller plus loin : Rekut, qui
+            remplace le cahier et calcule la paie de vos barbiers, puis une carte de fidélité.
           </p>
           <div className="bb-ctas">
             <a href="#apercu" className="bb-btn">Recevoir mon aperçu gratuit</a>
@@ -213,7 +216,7 @@ export default function Barbiers() {
             <div className="bb-bk-head">
               <span className="bb-num">3</span>
               <div>
-                <h3>Rekut Comptoir</h3>
+                <h3>Rekut</h3>
                 <p className="bb-in">Pro et Signature</p>
               </div>
             </div>
@@ -235,10 +238,10 @@ export default function Barbiers() {
               </div>
             </div>
             <ul>
-              <li>Une tablette au comptoir. Après chaque client, le barbier touche son nom, puis ce qu’il a fait. Trois secondes.</li>
-              <li>Vous voyez le chiffre de chaque barbier au jour, à la semaine, au mois.</li>
-              <li>Vous mettez le pourcentage de chacun une fois : sa paie est calculée.</li>
-              <li>Les barbiers ne voient que l’écran du comptoir. Le reste s’ouvre avec votre code.</li>
+              <li>Après chaque client, le barbier touche ce qu’il a fait. Trois secondes. Sur la tablette du comptoir ou sur son téléphone.</li>
+              <li>Pourcentage, salaire avec prime ou location de fauteuil : la paie de chacun est calculée.</li>
+              <li>Loyer, électricité, produits : vous voyez ce qui reste vraiment au salon, TVA mise de côté.</li>
+              <li>Un PDF par mois pour le comptable. Chaque barbier ne voit que ses chiffres.</li>
             </ul>
             <a href="https://rekut-app.vercel.app/demo" className="bb-btn bb-red" target="_blank" rel="noopener">Essayer la démo</a>
           </article>
@@ -313,7 +316,7 @@ export default function Barbiers() {
             </tbody>
           </table>
         </div>
-        <p className="bb-small">Options : logo 90 € · une langue en plus 60 € · retouche de 20 photos 40 €. Payé à l’année : 2 mois offerts. Pour Rekut Comptoir, vous fournissez la tablette : une tablette ou un vieux téléphone suffit.</p>
+        <p className="bb-small">Options : logo 90 € · une langue en plus 60 € · retouche de 20 photos 40 €. Payé à l’année : 2 mois offerts. Pour Rekut : une tablette ou un vieux téléphone au comptoir, ou simplement le téléphone de chaque barbier.</p>
       </section>
 
       <section className="bb-steps">

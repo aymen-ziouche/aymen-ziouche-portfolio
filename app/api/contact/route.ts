@@ -11,7 +11,10 @@ import { NextResponse } from "next/server";
 export const runtime = "nodejs";
 
 type Body = {
-  kind?: "project" | "role";
+  kind?: "project" | "role" | "barber";
+  salon?: string;
+  city?: string;
+  contact?: string; // phone, WhatsApp or Instagram (barber form)
   name?: string;
   email?: string;
   type?: string;
@@ -52,9 +55,31 @@ export async function POST(req: Request) {
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
   if (tooMany(ip)) return NextResponse.json({ error: "rate_limited" }, { status: 429 });
 
-  const kind = body.kind === "role" ? "role" : "project";
+  const kind = body.kind === "role" ? "role" : body.kind === "barber" ? "barber" : "project";
   const name = clean(body.name, 120);
   const email = clean(body.email, 200);
+  if (kind === "barber") {
+    const fieldsB: [string, string][] = [
+      ["Salon", clean(body.salon, 120)],
+      ["Ville", clean(body.city, 120)],
+      ["Contact", clean(body.contact, 200)],
+    ];
+    if (!name || fieldsB.some(([, v]) => !v) || (email && !EMAIL_RE.test(email))) {
+      return NextResponse.json({ error: "missing_fields" }, { status: 422 });
+    }
+    const subject = `Aperçu demandé : ${fieldsB[0][1]} (${fieldsB[1][1]})`;
+    const text = [...fieldsB.map(([k, v]) => `${k}: ${v}`), `Prénom: ${name}`, email ? `Email: ${email}` : ""].filter(Boolean).join("\n");
+    const html = `<div style="font-family:system-ui,sans-serif;font-size:15px;line-height:1.5"><h2>${esc(subject)}</h2><pre style="font:inherit">${esc(text)}</pre></div>`;
+    console.log("[contact]", JSON.stringify({ kind, name, email, fieldsB }));
+    const out: boolean[] = [];
+    const topic = process.env.NTFY_TOPIC;
+    if (topic) out.push(await viaNtfy(topic, { name, email: email || "aymen@ziouche.dev", subject, text }));
+    const key = process.env.RESEND_API_KEY;
+    if (key) out.push(await viaResend(key, { email: email || "aymen@ziouche.dev", subject, text, html }));
+    if (!out.length) return NextResponse.json({ error: "not_configured" }, { status: 503 });
+    if (!out.some(Boolean)) return NextResponse.json({ error: "send_failed" }, { status: 502 });
+    return NextResponse.json({ ok: true });
+  }
   const fields: [string, string][] =
     kind === "role"
       ? [["Role", clean(body.role, 3000)]]

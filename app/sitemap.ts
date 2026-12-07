@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return ["", "/v2"].map((path) => ({
+  return ["", "/barbiers", "/v2"].map((path) => ({
     url: `https://ziouche.dev${path}`,
     lastModified: new Date(),
     changeFrequency: "monthly" as const,

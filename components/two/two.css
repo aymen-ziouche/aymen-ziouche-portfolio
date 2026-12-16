@@ -266,7 +266,7 @@ body:has(.two) { background: #fff; color: #0c0c0c; }
 .two .c-form textarea, .two .c-form input:not([type="radio"]) { font: inherit; font-weight: 400; width: 100%; background: #fff; color: #0c0c0c; border: 0; border-radius: 12px; padding: 13px 15px; min-height: 50px; resize: vertical; }
 .c-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .hp { position: absolute !important; left: -9999px; }
-.two .send { font: 400 clamp(30px, 3.4vw, 54px)/1.1 "Wide", sans-serif; letter-spacing: -.02em; justify-self: end; margin-bottom: 8px; }
+.two .send { scroll-margin-top: 24px; font: 400 clamp(30px, 3.4vw, 54px)/1.1 "Wide", sans-serif; letter-spacing: -.02em; justify-self: end; margin-bottom: 8px; }
 .send:disabled { cursor: default; translate: 0 .1em; box-shadow: none; }
 .c-note:empty { display: none; }
 .c-alt { font-weight: 400; } .c-alt a { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
@@ -309,27 +309,52 @@ body:has(.two) { background: #fff; color: #0c0c0c; }
   .d-head, .m-wrap, .teams { grid-template-columns: 1fr; }
   .two h2 { font-size: clamp(30px, 8.6vw, 56px); }
   .demo .stage, .contact .stage { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 66px; }
-  .demo .side-b { order: -1; }
-  .demo .stage figure { width: 100%; padding: 0; }
-  .demo .side-a .dev { --plug: .5 0; } .demo .side-b .dev { --plug: .5 1; }
-  .demo figcaption { display: none; }
-  .dev.tv, .dev.laptop, .dev.tablet { width: 100%; max-width: 560px; }
-  .dev.tv { aspect-ratio: 4 / 3; } .dev.laptop { aspect-ratio: 4 / 3.2; }
-  .dev.laptop::after { left: -2%; right: -2%; }
-  .demo .dev.phone { width: min(100%, 330px); aspect-ratio: auto; min-height: 350px; }
-  .demo .dev.phone > * { min-height: 332px; }
-  .p-easy, .p-lamma { padding-top: 20px; } .f-easy { padding-bottom: 18px; } .w-shop { padding-top: 18px; } .f-arm { padding-top: 18px; }
-  .a-tile { min-height: 130px; } .a-hist { height: 60px; flex: none; }
-  .demo .dev.tablet { aspect-ratio: auto; }
-  .demo .dev.tablet > * { min-height: 300px; gap: 14px; }
   .cable-line { stroke-width: 7; } .cable-end { r: 8px; stroke-width: 6; }
-  .dev.bare { width: min(78%, 290px); }
-  .f-rekut li { grid-template-columns: 3.6em 1fr 3.6em; } .f-rekut li small { display: none; }
   .m-view { display: none; }
   .m-wrap li img { display: block; width: 100%; height: auto; margin-top: 14px; border: 8px solid #0c0c0c; border-radius: 16px; }
   .jobs time { float: none; display: block; }
   .contact .side-b { padding: 0; } .contact .side-a { width: 100%; } .contact .send { --plug: .5 1; order: 9; justify-self: center; margin-top: 8px; } .contact .side-b .dev { --plug: .5 0; }
   .c-two { grid-template-columns: 1fr; }
+}
+/* Phones: what you tap and what it changes always share one screen, tap side first. */
+@media (max-width: 899px) {
+  .demo { min-height: 0; padding-bottom: 8px; gap: 26px; }
+  .demo .stage { --a: 1.12fr; --b: 1fr; height: clamp(524px, calc(100svh - 14px), 690px); grid-template-rows: minmax(0, var(--a)) minmax(0, var(--b)); align-items: stretch; gap: 20px; padding-bottom: 12px; }
+  .demo .stage figure { width: 100%; max-width: 520px; padding: 0; display: grid; grid-template-rows: 22px minmax(0, 1fr); gap: 3px; }
+  .demo .stage figcaption { order: -1; margin: 0; text-align: left; font-size: 15px; line-height: 22px; }
+  .demo .stage .dev { width: 100%; height: 100%; aspect-ratio: auto; padding: 7px; border-radius: 24px; }
+  .demo .stage .dev > * { border-radius: 17px; }
+  .demo .dev::after { display: none !important; }
+  .demo .side-a .dev { --plug: .62 1; } .demo .side-b .dev { --plug: .62 0; }
+
+  .demo .p-lamma { padding: 12px; gap: 10px; } .demo .l-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .demo .p-ask { font-size: 19px; } .demo .p-lamma .p-ask.big { font-size: 27px; } .two .demo .l-a { font-size: 17px; min-height: 48px; padding: 6px 12px; }
+  .demo .f-lamma { padding: 12px; gap: 9px; } .demo .l-q { display: none; } .demo .l-row { font-size: 16px; border-radius: 10px; padding: 0 12px; } .demo .l-foot { font-size: 15px; line-height: 1.2; }
+
+  .demo .p-rekut { padding: 12px; gap: 10px; } .demo .p-rekut .r-h { font-size: 25px; min-height: 44px; } .demo .r-face { width: 60px; }
+  .demo .r-svc { gap: 8px; } .two .demo .r-svc button { min-height: 44px; padding: 4px 12px; font-size: 16px; border-radius: 12px; } .two .demo .r-ok { min-height: 48px; }
+  .demo .f-rekut { padding: 10px 12px; gap: 7px; } .demo .f-rekut .r-h { display: none; } .demo .r-top { gap: 8px; } .demo .r-top > div { padding: 7px 14px; border-radius: 12px; } .demo .r-top b { font-size: 36px; }
+  .demo .f-rekut li { grid-template-columns: 3.6em 1fr 3.4em 5.8em; gap: 8px; font-size: 15px; padding: 1px 6px; } .demo .f-rekut ul { gap: 2px; }
+
+  .demo.bg-wajed .stage { --a: 1.1fr; --b: 1fr; }
+  .demo .p-wajed { padding: 11px; gap: 10px; } .demo .w-tk { padding: 10px 12px; } .demo .w-tk strong { font-size: 18px; line-height: 1.2; } .demo .w-tag { font-size: 19px; padding: 6px 10px 6px 18px; }
+  .two .demo .w-steps button { min-height: 44px; font-size: 17px; } .demo .w-steps { gap: 8px; }
+  .demo .f-wajed { gap: 9px; padding-bottom: 9px; } .demo .w-shop { padding: 8px 14px; font-size: 15px; } .demo .w-card { margin: 0 9px; padding: 11px 14px; flex: 1; border-radius: 14px; } .demo .w-card small { display: none; } .demo .w-card b { font-size: 22px; margin: 0 0 4px; } .demo .w-card p { font-size: 15px; line-height: 1.28; } .demo .w-bar { margin-top: 9px; }
+  .demo .f-wajed dl { margin: 0 9px; padding: 0 14px; border-radius: 12px; } .demo .f-wajed dl div:not(:last-child) { display: none; } .demo .f-wajed dl div { padding: 6px 0; }
+
+  .demo .stage .dev.bare { padding: 0; } .demo .p-arm { grid-template-rows: minmax(0, 1fr) 44px; gap: 2px; } .demo .p-arm svg { height: 100%; min-height: 0; }
+  .demo.bg-wergonic .side-b .dev { --plug: .84 0; }
+  .demo .f-arm { padding: 10px; gap: 8px; } .demo .a-title { display: none; } .demo .a-tile { border-radius: 12px; } .demo .a-tile b { font-size: 46px; } .demo .a-hist { height: 46px; flex: none; }
+
+  .demo .p-easy { padding: 13px 12px; gap: 8px; } .demo .e-prog { margin-bottom: 4px; flex: none; } .demo .p-easy .p-ask { font-size: 22px; } .two .demo .e-a { min-height: 44px; padding: 6px 14px; border-radius: 12px; font-size: 16px; } .demo .p-easy .p-note { position: absolute; right: 20px; top: 30px; font-size: 14px; }
+  .demo .f-easy { padding: 11px; gap: 12px; } .demo .e-time { display: none; } .demo .e-w { padding: 13px 16px; border-radius: 18px; display: grid; grid-template-columns: auto 1fr; align-items: end; column-gap: 12px; } .demo .e-w b { font-size: 54px; } .demo .e-w span { padding-bottom: 5px; } .demo .e-w div { grid-column: 1 / -1; margin-top: 8px; } .demo .e-apps { grid-template-columns: repeat(6, 1fr); overflow: hidden; }
+
+  .contact .stage { gap: 50px; } .contact .dev.phone { width: min(100%, 360px); aspect-ratio: auto; border-radius: 30px; } .contact .dev.phone > * { border-radius: 22px; } .contact .f-mine { padding: 20px 12px 16px; } .contact .n-time { font-size: 40px; margin-bottom: 16px; }
+}
+/* a phone held sideways has no height to stack: put them side by side */
+@media (max-width: 899px) and (orientation: landscape) and (max-height: 520px) {
+  .demo .stage { height: clamp(290px, calc(100svh - 12px), 420px); grid-template: minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1fr); gap: 54px; }
+  .demo .side-a .dev { --plug: 1 .5; } .demo .side-b .dev, .demo.bg-wergonic .side-b .dev { --plug: 0 .5; }
 }
 @media (min-width: 900px) and (max-height: 780px) {
   .dev.phone { width: 226px; } .p-lamma { gap: 10px; padding-top: 26px; } .p-ask { font-size: 18px; } .two .l-a { font-size: 17px; min-height: 48px; }

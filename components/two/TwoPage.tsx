@@ -259,6 +259,15 @@ function Flood({ n }: { n: number }) {
 function Demo({ s, near, far, act, paired, cable }: { s: Section; near: State; far: State; act: (a: Action) => void; paired: boolean; cable: (c: CableHandle | null) => void }) {
   const Pad = pads[s.id];
   const Far = fars[s.id];
+  const stage = useRef<HTMLDivElement>(null);
+  // on a phone, a tap never changes something you can't see
+  const showBoth = () => {
+    const r = stage.current!.getBoundingClientRect();
+    if (innerWidth < 900 && r.height <= innerHeight && (r.top < 0 || r.bottom > innerHeight)) {
+      const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      stage.current!.scrollIntoView({ block: "center", behavior: still ? "auto" : "smooth" });
+    }
+  };
   return (
     <section id={s.id} className={`demo bg-${s.id}`} data-active={s.id} aria-labelledby={`${s.id}-h`}>
       <div className="d-head">
@@ -274,8 +283,8 @@ function Demo({ s, near, far, act, paired, cable }: { s: Section; near: State; f
           </a>
         </div>
       </div>
-      <div className={`stage near-${s.near} far-${s.far}`}>
-        <figure className="side-a">
+      <div ref={stage} className={`stage near-${s.near} far-${s.far}`}>
+        <figure className="side-a" onClick={showBoth}>
           <div className={`dev ${s.near}`} data-plug={s.near === "bare" ? undefined : "a"}>
             <Pad s={near} act={act} />
           </div>
@@ -363,6 +372,7 @@ function Contact({ cable, pulse }: { cable: (c: CableHandle | null) => void; pul
     const r = await sendContact(kind === "role" ? { ...base, role: about } : { ...base, type: "From the portfolio", about });
     if (r === "unconfigured") window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(`${about}\n\n${name}, ${email}`)}`;
     if (r === "sent") {
+      if (innerWidth < 900) document.querySelector(".contact .send")?.scrollIntoView({ block: "start", behavior: "smooth" });
       pulse();
       setTimeout(() => setState("sent"), PULSE_MS - 40);
     } else setState(r);

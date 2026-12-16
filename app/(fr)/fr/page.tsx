@@ -1,7 +1,7 @@
 import Read, { Shot } from "@/components/Read";
 import { metaOf } from "@/content/registry";
 import { EMAIL, WHATSAPP } from "@/lib/content";
-import { SITE, homes, person } from "@/lib/seo";
+import { homes, service } from "@/lib/seo";
 
 const path = "/fr";
 const m = metaOf(path);
@@ -10,10 +10,10 @@ export default function Page() {
   return (
     <Read
       path={path}
-      ld={[{ "@type": "ProfessionalService", "@id": `${SITE}/fr#service`, name: "Aymen Ziouche, développeur web et mobile", url: SITE + path, image: `${SITE}/og.png`, email: `mailto:${EMAIL}`, telephone: "+213699956323", address: { "@type": "PostalAddress", addressLocality: "Annaba", addressCountry: "DZ" }, areaServed: ["Annaba", "Algérie", "France"], availableLanguage: ["fr", "ar", "en"], founder: { "@id": person["@id"] } }]}
+      ld={[service]}
       aside={<div className="hero-c"><a className="btn" href={WHATSAPP}>M&apos;écrire sur WhatsApp</a><a className="btn line" href={`mailto:${EMAIL}`}>E-mail</a></div>}
     >
-      <p>Je m&apos;appelle Aymen Ziouche. Je conçois et je développe des sites web, des applications mobiles et des logiciels de gestion. Vous parlez à une seule personne, du premier appel à la mise en ligne : c&apos;est moi qui dessine, qui code et qui répond au téléphone.</p>
+      <p>Je m&apos;appelle Aymen Ziouche, je suis développeur freelance à Annaba. Je conçois et je développe des sites web, des applications mobiles et des logiciels de gestion. Vous parlez à une seule personne, du premier appel à la mise en ligne : c&apos;est moi qui dessine, qui code et qui répond au téléphone.</p>
       <h2>Ce que je fais</h2>
       <h3>Sites web</h3>
       <p>Rapides sur un téléphone avec une connexion moyenne, en français, en arabe et en anglais si vous en avez besoin. Pour un café d&apos;Annaba, j&apos;ai fait un <a href="https://riwaya-coffee.vercel.app">site avec réservations et menu par QR code</a>.</p>

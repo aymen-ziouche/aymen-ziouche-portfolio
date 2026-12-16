@@ -193,7 +193,7 @@ export default function TwoPage() {
               </div>
               <div>
                 <dt>Looking for</dt>
-                <dd>Full-time or contract</dd>
+                <dd>Full-time, contract or freelance</dd>
               </div>
               <div>
                 <dt>I speak</dt>
@@ -236,6 +236,7 @@ export default function TwoPage() {
         <span>The demos on this page are small rebuilds with made-up data. The real products are one click away.</span>
         <nav aria-label="More pages">
           <a href="/blog">Blog</a>
+          <a href="/freelance-developer-annaba">Freelance developer in Annaba</a>
           <a href="/hire-flutter-developer">Hire a Flutter developer</a>
           <a href="/fr" hrefLang="fr" lang="fr">
             Français

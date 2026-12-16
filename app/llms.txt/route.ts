@@ -9,7 +9,7 @@ export function GET() {
   return new Response(
     `# Aymen Ziouche
 
-> Mobile and full-stack developer in Annaba, Algeria. Works remotely (UTC+1) in English, French and Arabic. Open to full-time roles, contracts and client projects. Contact: aymen@ziouche.dev or ${SITE}/#contact
+> Freelance web and mobile app developer in Annaba, Algeria, and senior Flutter engineer. Works in person in Annaba and remotely (UTC+1) in English, French and Arabic. Available for freelance projects, contracts and full-time roles. Contact: aymen@ziouche.dev, +213 699 95 63 23 or ${SITE}/#contact
 
 - Senior software engineer at EasyA, May 2025 to July 2026. Owned the Flutter app, over a million downloads.
 - Senior Flutter developer at Attraxia, July 2023 to May 2025. Bluetooth sensors and firmware updates for Wergonic.

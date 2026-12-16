@@ -15,15 +15,18 @@ export type Entry = {
 const D = "2026-12-16";
 
 export const entries: Entry[] = [
+  { path: "/freelance-developer-annaba", lang: "en", kind: "page", color: "green", og: "Freelance web and mobile developer in Annaba", date: D,
+    title: "Freelance web and mobile app developer in Annaba, Algeria", h1: "Freelance web and mobile app developer in Annaba.",
+    description: "Aymen Ziouche, freelance developer in Annaba, Algeria: Flutter apps for iOS and Android, websites and business software, in French, Arabic and English." },
   { path: "/hire-flutter-developer", lang: "en", kind: "page", color: "wergonic", og: "Hire a senior Flutter developer", date: D,
     title: "Hire a senior Flutter developer, remote (UTC+1)", h1: "Hire a Flutter developer who ships the whole app.",
     description: "Senior Flutter developer for hire, remote from Algeria (UTC+1). iOS and Android apps, native widgets, Bluetooth, Firebase, store releases. Full-time or contract." },
   { path: "/fr", lang: "fr", kind: "page", color: "lamma", og: "Développeur web et mobile à Annaba", date: D,
-    title: "Développeur web et mobile à Annaba | Aymen Ziouche", h1: "Développeur web et mobile à Annaba.",
-    description: "Aymen Ziouche, développeur à Annaba : sites web, applications mobiles iOS et Android, logiciels de gestion. En français, en arabe et en anglais. À Annaba ou à distance." },
+    title: "Développeur web et mobile freelance à Annaba | Aymen Ziouche", h1: "Développeur web et mobile freelance à Annaba.",
+    description: "Aymen Ziouche, développeur freelance à Annaba : sites web, applications mobiles iOS et Android, logiciels de gestion. En français, arabe et anglais, sur place ou à distance." },
   { path: "/ar", lang: "ar", kind: "page", color: "wajed", og: "Aymen Ziouche, Annaba", date: D,
     title: "مطور مواقع وتطبيقات في عنابة | أيمن زيوش", h1: "مطور مواقع وتطبيقات في عنابة.",
-    description: "أيمن زيوش، مطور مواقع إلكترونية وتطبيقات هاتف في عنابة، الجزائر. تصميم وبرمجة بالعربية والفرنسية والإنجليزية، في عنابة أو عن بعد." },
+    description: "أيمن زيوش، مطور مستقل (فريلانسر) لمواقع إلكترونية وتطبيقات هاتف في عنابة، الجزائر. تصميم وبرمجة بالعربية والفرنسية والإنجليزية، في عنابة أو عن بعد." },
   { path: "/work/lamma", lang: "en", kind: "work", color: "lamma", og: "Lamma: the whole room plays at once", date: D,
     title: "Lamma: live party games on phones, a case study", h1: "Lamma: the whole room plays at once.",
     description: "How I designed and built Lamma, live games where phones are the controllers and one big screen is the show, in French, English and Algerian Arabic." },

@@ -29,14 +29,31 @@ export const person = {
   name: "Aymen Ziouche",
   alternateName: "أيمن زيوش",
   url: SITE,
-  jobTitle: "Mobile and full-stack developer",
-  description: "Senior Flutter and web developer in Annaba, Algeria. Maker of Lamma, Rekut, Wajed and Partance.",
+  image: `${SITE}/icon-512.png`,
+  jobTitle: "Freelance web and mobile app developer",
+  telephone: "+213699956323",
+  description: "Freelance web and mobile app developer in Annaba, Algeria. Senior Flutter engineer. Maker of Lamma, Rekut, Wajed and Partance.",
   email: "mailto:aymen@ziouche.dev",
   address: { "@type": "PostalAddress", addressLocality: "Annaba", addressCountry: "DZ" },
   alumniOf: { "@type": "CollegeOrUniversity", name: "Badji Mokhtar University, Annaba" },
   knowsLanguage: ["en", "fr", "ar"],
   knowsAbout: ["Flutter", "Dart", "iOS widgets", "Android", "Bluetooth Low Energy", "Firebase", "TypeScript", "Next.js", "SvelteKit", "Postgres", "Cloudflare Workers"],
   sameAs: [GITHUB, LINKEDIN],
+};
+
+/** The same business on every language page, so search engines see one, not three. */
+export const service = {
+  "@type": "ProfessionalService",
+  "@id": `${SITE}/#service`,
+  name: "Aymen Ziouche, web and mobile app developer",
+  url: SITE,
+  image: `${SITE}/og.png`,
+  email: "mailto:aymen@ziouche.dev",
+  telephone: "+213699956323",
+  address: { "@type": "PostalAddress", addressLocality: "Annaba", addressCountry: "DZ" },
+  areaServed: ["Annaba", "Algeria", "Worldwide"],
+  availableLanguage: ["fr", "ar", "en"],
+  founder: { "@id": `${SITE}/#aymen` },
 };
 
 export const graph = (...nodes: object[]) => ({ "@context": "https://schema.org", "@graph": nodes });

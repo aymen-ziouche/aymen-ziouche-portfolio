@@ -22,6 +22,7 @@
 .rd-body ul li::before { content: ""; position: absolute; inset-inline-start: 0; top: .56em; width: .55em; height: .55em; border-radius: 50%; background: #0c0c0c; }
 .rd-body code { font: 500 .86em/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: #efefec; padding: .12em .35em; border-radius: 5px; }
 .rd-body pre { background: #0c0c0c; color: #f4f4f0; border-radius: 14px; padding: 20px 22px; overflow-x: auto; font-size: 17px; } .rd-body pre code { background: none; padding: 0; }
+.two .rd-body .rd-facts { margin-top: 1.6em; background: var(--bg); color: var(--ink); border-radius: 18px; padding: 22px 24px; display: grid; gap: 10px; } .rd-facts div { display: grid; grid-template-columns: 7em 1fr; gap: 14px; } .rd-facts dt { font-weight: 700; } .rd-facts dd { margin: 0; overflow-wrap: anywhere; }
 .two .rd-shot { margin-top: 1.6em; } .rd-shot img { width: 100%; height: auto; border: 9px solid #0c0c0c; border-radius: 18px; } .rd-shot figcaption { font-size: 16px; font-weight: 600; margin-top: 8px; }
 .rd-next, .rd-index { padding: 20px var(--pad) clamp(56px, 9vh, 100px); } .rd-next h2 { margin-bottom: 14px; }
 .rd-index { padding-top: clamp(36px, 6vh, 70px); }
@@ -33,4 +34,4 @@
 .rd-foot > nav { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 54px; } .rd-foot > nav a { min-height: 40px; display: inline-flex; align-items: center; font-weight: 600; } .rd-foot > nav a:hover { text-decoration: underline; }
 [dir="rtl"] .read h1, [dir="rtl"] .two h2 { font-family: "Geeza Pro", "Segoe UI", Tahoma, sans-serif; font-weight: 800; letter-spacing: 0; line-height: 1.3; }
 [dir="rtl"] .read { font-family: "Geeza Pro", "Segoe UI", Tahoma, sans-serif; }
-@media (max-width: 600px) { .rd-nav nav { gap: 18px; } .rd-body { font-size: 19px; } }
+@media (max-width: 600px) { .rd-nav nav { gap: 18px; } .rd-body { font-size: 19px; } .rd-facts div { grid-template-columns: 1fr; gap: 0; } }

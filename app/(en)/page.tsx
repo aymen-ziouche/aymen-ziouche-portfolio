@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import TwoPage from "@/components/two/TwoPage";
 import { Ld } from "@/components/Shell";
-import { SITE, graph, homes, person } from "@/lib/seo";
+import { SITE, graph, homes, person, service } from "@/lib/seo";
 
 const title = "Aymen Ziouche, mobile and web developer in Annaba, Algeria";
 const description =
-  "Senior Flutter and full-stack developer, remote from Annaba, Algeria. I design and build apps and websites. Try five of them live on the page, then hire me or start a project.";
+  "Freelance web and mobile app developer in Annaba, Algeria, and senior Flutter engineer. Try five of my apps live on the page, then hire me or start a project.";
 
 export const metadata: Metadata = {
   title,
@@ -23,6 +23,7 @@ export default function Home() {
       <Ld
         data={graph(
           person,
+          service,
           { "@type": "WebSite", "@id": `${SITE}/#site`, url: SITE, name: "Aymen Ziouche", inLanguage: ["en", "fr", "ar"], publisher: { "@id": person["@id"] } },
           { "@type": "ProfilePage", "@id": `${SITE}/#page`, url: SITE, name: title, isPartOf: { "@id": `${SITE}/#site` }, mainEntity: { "@id": person["@id"] } },
           app("Lamma", "https://lamma.ziouche.dev", "Live games for a room, with phones as controllers.", "GameApplication"),

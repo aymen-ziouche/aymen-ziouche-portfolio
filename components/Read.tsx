@@ -53,6 +53,7 @@ export function Foot({ lang }: { lang: "en" | "fr" | "ar" }) {
         <a href="/ar" hrefLang="ar" lang="ar">العربية</a>
         <a href="/blog">Blog</a>
         <a href="/fr/blog" hrefLang="fr">Blog en français</a>
+        <a href="/freelance-developer-annaba">Freelance developer in Annaba</a>
         <a href="/hire-flutter-developer">Hire a Flutter developer</a>
         <a href="/work/lamma">Lamma</a>
         <a href="/work/rekut">Rekut</a>
@@ -117,6 +118,17 @@ export default function Read({ path, children, ld = [], aside }: { path: string;
     </div>
   );
 }
+
+export const Facts = ({ rows }: { rows: [string, string][] }) => (
+  <dl className="rd-facts">
+    {rows.map(([k, v]) => (
+      <div key={k}>
+        <dt>{k}</dt>
+        <dd>{k === "Email" ? <a href={`mailto:${v}`}>{v}</a> : k === "Phone" ? <a href={`tel:${v.replace(/ /g, "")}`}>{v}</a> : v}</dd>
+      </div>
+    ))}
+  </dl>
+);
 
 export const List = ({ items }: { items: typeof entries }) => (
   <ul className="rd-list">

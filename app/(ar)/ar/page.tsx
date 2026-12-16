@@ -1,15 +1,15 @@
 import Read from "@/components/Read";
 import { metaOf } from "@/content/registry";
 import { EMAIL, WHATSAPP } from "@/lib/content";
-import { homes } from "@/lib/seo";
+import { homes, service } from "@/lib/seo";
 
 const path = "/ar";
 const m = metaOf(path);
 export const metadata = { ...m, alternates: { ...m.alternates, languages: homes } };
 export default function Page() {
   return (
-    <Read path={path} aside={<div className="hero-c"><a className="btn" href={WHATSAPP}>راسلني على واتساب</a><a className="btn line" href={`mailto:${EMAIL}`}>البريد الإلكتروني</a></div>}>
-      <p>اسمي أيمن زيوش، أعيش في عنابة. أصمم وأبرمج المواقع الإلكترونية وتطبيقات الهاتف وبرامج التسيير. تتعامل مع شخص واحد من أول مكالمة إلى يوم الإطلاق.</p>
+    <Read path={path} ld={[service]} aside={<div className="hero-c"><a className="btn" href={WHATSAPP}>راسلني على واتساب</a><a className="btn line" href={`mailto:${EMAIL}`}>البريد الإلكتروني</a></div>}>
+      <p>اسمي أيمن زيوش، مطور مستقل (فريلانسر) أعيش في عنابة. أصمم وأبرمج المواقع الإلكترونية وتطبيقات الهاتف وبرامج التسيير. تتعامل مع شخص واحد من أول مكالمة إلى يوم الإطلاق.</p>
       <h2>ماذا أقدم</h2>
       <h3>مواقع إلكترونية</h3>
       <p>مواقع سريعة على الهاتف، بالعربية والفرنسية والإنجليزية. أنجزت مثلا <a href="https://riwaya-coffee.vercel.app">موقعا لمقهى في عنابة</a> فيه حجز الطاولات وقائمة تُفتح برمز QR.</p>

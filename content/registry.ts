@@ -12,7 +12,7 @@ export type Entry = {
   color: "lamma" | "rekut" | "wajed" | "wergonic" | "easya" | "green";
   og: string;
 };
-const D = "2026-12-17";
+const D = "2026-12-16";
 
 export const entries: Entry[] = [
   { path: "/hire-flutter-developer", lang: "en", kind: "page", color: "wergonic", og: "Hire a senior Flutter developer", date: D,

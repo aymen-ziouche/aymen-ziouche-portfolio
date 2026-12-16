@@ -16,7 +16,7 @@ export default function Page() {
       <Code>{`
 await HomeWidget.setAppGroupId('group.com.example.app');
 await HomeWidget.saveWidgetData<int>('streak', 7);
-await HomeWidget.saveWidgetData<String>('lastDay', '2026-12-17');
+await HomeWidget.saveWidgetData<String>('lastDay', '2026-12-16');
 await HomeWidget.updateWidget(
   iOSName: 'StreakWidget',
   androidName: 'StreakWidgetReceiver',

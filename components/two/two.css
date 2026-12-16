@@ -29,14 +29,15 @@ body:has(.two) { background: #fff; color: #0c0c0c; }
 .bg-easya { --bg: #b9a5ff; --ink: #1a0f45; }
 .demo, .flood i { background: var(--bg); color: var(--ink); }
 
-.two h1, .two h2 { font-family: "Wide", "Arial Black", sans-serif; font-weight: 400; letter-spacing: -.025em; line-height: 1.04; text-wrap: pretty; }
+.two .big, .two h2 { font-family: "Wide", "Arial Black", sans-serif; font-weight: 400; letter-spacing: -.025em; line-height: 1.04; text-wrap: pretty; }
 .two h2 { font-size: clamp(31px, 4.1vw, 74px); }
 .two h2 span { display: block; }
-.lead { font-size: clamp(19px, 1.55vw, 25px); line-height: 1.36; max-width: 33em; text-wrap: pretty; }
+.two .lead { font-weight: 400; font-size: clamp(19px, 1.55vw, 25px); line-height: 1.36; max-width: 33em; text-wrap: pretty; }
 
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 22px; border-radius: 12px; background: var(--ink); color: var(--bg); font-weight: 600; border: 2px solid var(--ink); cursor: pointer; white-space: nowrap; }
 .two button.btn { color: var(--bg); font-weight: 600; }
 .btn.line, .two button.btn.line { background: transparent; color: var(--ink); }
+.d-copy .d-more { display: inline-flex; align-items: center; min-height: 44px; margin-left: 18px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 .btn:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 /* ---------------------------------------------------------------- nav */
@@ -66,10 +67,10 @@ body:has(.two) { background: #fff; color: #0c0c0c; }
 .hero.is-wajed { --bg: #ff6a2c; --ink: #1b0d05; }
 .hero.is-wergonic { --bg: #19bdf5; --ink: #04222e; }
 .hero.is-easya { --bg: #b9a5ff; --ink: #1a0f45; }
-.hero h1 { font-size: clamp(42px, min(8.5vw, 15.5vh), 162px); line-height: 1; display: grid; gap: .78em; }
+.hero .big { font-size: clamp(42px, min(8.5vw, 15.5vh), 162px); line-height: 1; display: grid; gap: .78em; }
 .hero .ln { display: block; white-space: nowrap; }
 .key { --plug: 1 .5; display: inline-block; border: 0; cursor: pointer; background: var(--ink); color: var(--bg) !important; border-radius: .2em; padding: .07em .3em .16em; box-shadow: 0 .1em 0 color-mix(in srgb, var(--ink) 62%, var(--bg)); transition: translate .09s, box-shadow .09s; letter-spacing: inherit; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
-.two h1 .key { font: inherit; }
+.two .big .key { font: inherit; }
 .key:hover { translate: 0 .02em; box-shadow: 0 .08em 0 color-mix(in srgb, var(--ink) 62%, var(--bg)); }
 .key:active, .key.down { translate: 0 .1em; box-shadow: 0 0 0 var(--ink); }
 .there { --plug: .3 0; display: inline-grid; place-items: center; width: 4.5em; padding: .07em 0 .16em; background: var(--ink); color: var(--bg); border-radius: .12em; position: relative; }
@@ -281,6 +282,7 @@ body:has(.two) { background: #fff; color: #0c0c0c; }
 @keyframes ring { from { transform: translateX(-4px) rotate(-.8deg); } to { transform: translateX(4px) rotate(.8deg); } }
 
 .foot { padding: 30px var(--pad); display: flex; gap: 12px 40px; justify-content: space-between; flex-wrap: wrap; font-size: 16px; }
+.foot nav { display: flex; gap: 4px 22px; flex-wrap: wrap; } .foot nav a { min-height: 32px; display: inline-flex; align-items: center; }
 .foot a { text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---------------------------------------------------------------- pairing */
@@ -302,7 +304,7 @@ body:has(.two) { background: #fff; color: #0c0c0c; }
 @media (max-width: 899px) {
   .two { font-size: 17px; }
   .nav nav a:not(.nav-cta) { display: none; }
-  .hero h1 { font-size: 11.4vw; gap: .62em; }
+  .hero .big { font-size: 11.4vw; gap: .62em; }
   .hero .ln:last-child { white-space: normal; }
   .there { --plug: .94 0; margin-top: .42em; width: 100%; font-size: 1.5em; }
   .hero-c .btn { flex: 1; }

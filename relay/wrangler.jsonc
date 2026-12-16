@@ -1,9 +1,17 @@
 {
-  // Passes messages between a visitor's phone and the portfolio page open on their computer.
-  "name": "two-screens-relay",
+  // The portfolio's live service: pairs a visitor's phone with the page, and counts visits.
+  // Deploy from this folder with wrangler deploy. STATS_KEY is a secret (wrangler secret put).
+  "name": "ziouche-live",
   "main": "src/index.ts",
   "compatibility_date": "2026-05-01",
-  "durable_objects": { "bindings": [{ "name": "ROOM", "class_name": "Room" }] },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }],
-  "vars": { "ORIGINS": "https://ziouche.dev,https://www.ziouche.dev" }
+  "workers_dev": false,
+  "routes": [{ "pattern": "live.ziouche.dev", "custom_domain": true }],
+  "durable_objects": {
+    "bindings": [
+      { "name": "ROOM", "class_name": "Room" },
+      { "name": "STATS", "class_name": "Stats" }
+    ]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room", "Stats"] }],
+  "vars": { "ORIGINS": "https://ziouche.dev" }
 }

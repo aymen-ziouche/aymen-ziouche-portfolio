@@ -2,15 +2,15 @@ import type { Metadata } from "next";
 import "./barbiers.css";
 import ApercuForm from "./ApercuForm";
 
-const title = "Site pour barbier dès 149 € + Rekut, le carnet et la paie du salon | Aymen Ziouche";
+const title = "Site pour barbier dès 149 €, avec Rekut | Aymen Ziouche";
 const description =
-  "Site internet pour barbershop livré en 7 jours, dès 149 €. En plus : Rekut, qui remplace le cahier, calcule la paie des barbiers et prépare les PDF pour le comptable, et une carte de fidélité. Aperçu gratuit.";
+  "Site internet pour barbershop livré en 7 jours, dès 149 €. Avec Rekut : le carnet du salon, la paie des barbiers et les PDF du comptable. Aperçu gratuit.";
 
 export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: "/barbiers" },
-  openGraph: { title, description, url: "https://ziouche.dev/barbiers", locale: "fr_FR", type: "website" },
+  openGraph: { title, description, url: "https://ziouche.dev/barbiers", locale: "fr_FR", type: "website", images: [{ url: "/og/barbiers", width: 1200, height: 630 }] },
   robots: { index: true, follow: true },
 };
 

@@ -1,10 +1,15 @@
-// Relay for the portfolio's "use your phone" feature. One room holds one page and one phone.
-// Nothing is stored or logged: a message comes in from one side and goes out to the other.
+// The portfolio's live service: visit statistics (stats.ts) and the "use your phone" relay.
+// One room holds one page and one phone.
+// Room messages are never stored or logged: a message comes in from one side and goes out to the other.
 import { DurableObject } from "cloudflare:workers";
+import { Stats, collect, readStats } from "./stats";
+export { Stats };
 
-interface Env {
+export interface Env {
   ROOM: DurableObjectNamespace<Room>;
+  STATS: DurableObjectNamespace<Stats>;
   ORIGINS: string;
+  STATS_KEY: string;
 }
 const MAX_BYTES = 2048;
 const MAX_PER_SECOND = 40;
@@ -57,11 +62,22 @@ export class Room extends DurableObject<Env> {
 
 export default {
   async fetch(req: Request, env: Env) {
-    const m = new URL(req.url).pathname.match(/^\/r\/([a-z0-9]{9})$/);
-    if (!m) return new Response("not found", { status: 404 });
-    if (req.headers.get("Upgrade") !== "websocket") return new Response("websocket only", { status: 426 });
+    const { pathname } = new URL(req.url);
     const origin = req.headers.get("Origin") ?? "";
-    if (env.ORIGINS !== "*" && !env.ORIGINS.split(",").includes(origin)) return new Response("forbidden", { status: 403 });
-    return env.ROOM.get(env.ROOM.idFromName(m[1])).fetch(req);
+    const ours = env.ORIGINS === "*" || env.ORIGINS.split(",").includes(origin);
+    const cors = { "access-control-allow-origin": origin, "access-control-allow-headers": "authorization", vary: "Origin" };
+    const withCors = (r: Response) => {
+      const out = new Response(r.body, r);
+      for (const [k, v] of Object.entries(cors)) out.headers.set(k, v);
+      return out;
+    };
+    const room = pathname.match(/^\/r\/([a-z0-9]{9})$/);
+    if (!room && pathname !== "/e" && pathname !== "/stats") return new Response("not found", { status: 404 });
+    if (!ours) return new Response("forbidden", { status: 403 });
+    if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
+    if (pathname === "/e") return req.method === "POST" ? withCors(await collect(req, env)) : new Response(null, { status: 405 });
+    if (pathname === "/stats") return withCors(await readStats(req, env));
+    if (req.headers.get("Upgrade") !== "websocket") return new Response("websocket only", { status: 426 });
+    return env.ROOM.get(env.ROOM.idFromName(room![1])).fetch(req);
   },
 };

@@ -6,6 +6,7 @@ import { fars, pads } from "./demos";
 import { heroHits, more, sections, type Section } from "@/lib/two";
 import { CV, EMAIL, GITHUB, LINKEDIN, WHATSAPP, jobs } from "@/lib/content";
 import { sendContact, type SendResult } from "@/lib/sendContact";
+import { track, trackOnce } from "@/lib/track";
 import { connect, newRoom, relayUrl, type Wire } from "./peer";
 import { Mark, Qr } from "./bits";
 import "./two.css";
@@ -31,6 +32,7 @@ export default function TwoPage() {
     if (next === nearRef.current) return;
     nearRef.current = next;
     setNear(next);
+    trackOnce("demo-used", a.d);
     if (!travels(a)) return;
     if (a.d === "wergonic") return setFar((f) => ({ ...f, wergonic: next.wergonic })); // sensors stream, they don't send one tap
     cables.current[a.d]?.pulse();
@@ -66,6 +68,7 @@ export default function TwoPage() {
 
   /* --- a visitor's own phone as the controller --- */
   const pair = useCallback(() => {
+    trackOnce("phone-code-opened");
     setOpen((o) => !o);
     setRoom((r) => r ?? newRoom());
   }, []);
@@ -77,7 +80,10 @@ export default function TwoPage() {
       (m: Wire) => {
         if (m.t === "peer") {
           setPaired(m.on);
-          if (m.on) setOpen(false);
+          if (m.on) {
+            setOpen(false);
+            trackOnce("phone-connected");
+          }
         } else if (m.t === "key") pressHere();
         else if (m.t === "act" && m.a && (demos as readonly string[]).includes(m.a.d)) act(m.a);
       },
@@ -115,10 +121,17 @@ export default function TwoPage() {
         <section id="top" className={`hero ${h ? `is-${h.id}` : ""}`} data-active="hero" aria-labelledby="h1">
           <Flood n={flood} />
           <div className="stage">
-            <h1 id="h1">
+            <p className="big">
               <span className="ln">
                 Tap{" "}
-                <button className={`key${down ? " down" : ""}`} data-plug="a" onClick={pressHere}>
+                <button
+                  className={`key${down ? " down" : ""}`}
+                  data-plug="a"
+                  onClick={() => {
+                    trackOnce("headline-pressed");
+                    pressHere();
+                  }}
+                >
                   here
                 </button>
               </span>
@@ -128,15 +141,15 @@ export default function TwoPage() {
                   <span key={hit}>{h ? h.word : "there"}</span>
                 </span>
               </span>
-            </h1>
+            </p>
             <Cable ref={(c) => { cables.current.hero = c; }} slack={1.05} />
           </div>
           <div className="hero-b">
             <div>
-              <p className="lead">
-                I&apos;m Aymen Ziouche. I design and build apps where one person taps a screen and somebody else&apos;s screen
-                changes.
-              </p>
+              <h1 id="h1" className="lead">
+                I&apos;m Aymen Ziouche, a mobile and web developer in Annaba, Algeria. I build apps where one person taps a
+                screen and somebody else&apos;s changes.
+              </h1>
               <p className="cap" aria-live="polite">
                 {h ? h.line : "Go on, press it."}
               </p>
@@ -221,7 +234,17 @@ export default function TwoPage() {
       <footer className="foot">
         <span>© 2026 Aymen Ziouche, Annaba</span>
         <span>The demos on this page are small rebuilds with made-up data. The real products are one click away.</span>
-        <a href="/v2">An older version, as a phone</a>
+        <nav aria-label="More pages">
+          <a href="/blog">Blog</a>
+          <a href="/hire-flutter-developer">Hire a Flutter developer</a>
+          <a href="/fr" hrefLang="fr" lang="fr">
+            Français
+          </a>
+          <a href="/ar" hrefLang="ar" lang="ar">
+            العربية
+          </a>
+          <a href="/v2">This site as a phone</a>
+        </nav>
       </footer>
 
       {open && !paired && room && <PairBox room={room} close={() => setOpen(false)} />}
@@ -281,6 +304,11 @@ function Demo({ s, near, far, act, paired, cable }: { s: Section; near: State; f
           <a className="btn" href={s.link.href} target="_blank" rel="noopener noreferrer">
             {s.link.label}
           </a>
+          {s.more && (
+            <a className="d-more" href={s.more}>
+              How I built it
+            </a>
+          )}
         </div>
       </div>
       <div ref={stage} className={`stage near-${s.near} far-${s.far}`}>
@@ -370,6 +398,7 @@ function Contact({ cable, pulse }: { cable: (c: CableHandle | null) => void; pul
     setState("sending");
     const base = { kind, name, email, website, startedAt: started.current };
     const r = await sendContact(kind === "role" ? { ...base, role: about } : { ...base, type: "From the portfolio", about });
+    track("contact-" + r, kind);
     if (r === "unconfigured") window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(`${about}\n\n${name}, ${email}`)}`;
     if (r === "sent") {
       if (innerWidth < 900) document.querySelector(".contact .send")?.scrollIntoView({ block: "start", behavior: "smooth" });
@@ -384,7 +413,7 @@ function Contact({ cable, pulse }: { cable: (c: CableHandle | null) => void; pul
         <span>You press send.</span> <span>My phone rings.</span>
       </h2>
       <div className="stage">
-        <form className="side-a c-form" onSubmit={submit}>
+        <form className="side-a c-form" onSubmit={submit} onFocus={() => trackOnce("contact-started")}>
           <fieldset>
             <legend className="vh">What is it about?</legend>
             {(

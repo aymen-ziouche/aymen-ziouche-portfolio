@@ -8,6 +8,7 @@ export type Section = {
   role: string;
   about: string;
   link: { label: string; href: string };
+  more?: string;
   near: "phone" | "tablet" | "bare";
   far: "tv" | "laptop" | "phone";
   nearIs: string;
@@ -23,6 +24,7 @@ export const sections: Section[] = [
     role: "My product: design, code, servers",
     about: "Live games for parties and events. Phones are the controllers, one big screen is the show. Load-tested with 300 simulated players. In French, English and Algerian Arabic.",
     link: { label: "Play Lamma", href: "https://lamma.ziouche.dev" },
+    more: "/work/lamma",
     near: "phone",
     far: "tv",
     nearIs: "A player's phone",
@@ -36,6 +38,7 @@ export const sections: Section[] = [
     role: "My product: design and code",
     about: "A counter tablet for barbershops. Every cut goes into the owner's book, with each barber's share already worked out, ready for the accountant as a PDF.",
     link: { label: "Open the Rekut demo", href: "https://rekut-app.vercel.app/demo" },
+    more: "/work/rekut",
     near: "tablet",
     far: "laptop",
     nearIs: "The tablet at the counter",
@@ -49,6 +52,7 @@ export const sections: Section[] = [
     role: "My product: design and code",
     about: "Repair shops in Algeria still run on paper tickets. With Wajed the customer follows their phone from a WhatsApp link, and stops calling to ask.",
     link: { label: "Open the Wajed demo", href: "https://wajed-dz.vercel.app/demo" },
+    more: "/work/wajed",
     near: "tablet",
     far: "phone",
     nearIs: "The repair shop",

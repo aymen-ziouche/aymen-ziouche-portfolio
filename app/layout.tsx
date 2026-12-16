@@ -11,7 +11,7 @@ const display = Bricolage_Grotesque({
 
 const title = "Aymen Ziouche | Mobile & full-stack engineer";
 const description =
-  "Aymen Ziouche builds mobile apps and web products. Senior Flutter engineer, formerly at EasyA (1M+ downloads). Remote from Annaba, Algeria. Open to roles and client projects.";
+  "Tap here, it happens there. Aymen Ziouche designs and builds apps where one person taps a screen and somebody else's changes. Senior mobile and full-stack engineer in Annaba, Algeria. Open to roles and projects.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://ziouche.dev"),
@@ -41,6 +41,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
   icons: {
     icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
       { url: "/favicon.ico", sizes: "48x48" },
       { url: "/icon-32.png", type: "image/png", sizes: "32x32" },
       { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
@@ -50,7 +51,7 @@ export const metadata: Metadata = {
   manifest: "/manifest.webmanifest",
 };
 
-export const viewport: Viewport = { themeColor: "#f08a4b", viewportFit: "cover" };
+export const viewport: Viewport = { themeColor: "#ffc400", viewportFit: "cover" };
 
 const personJsonLd = {
   "@context": "https://schema.org",

@@ -1,5 +1,5 @@
-import DayPage from "@/components/day/DayPage";
+import TwoPage from "@/components/two/TwoPage";
 
 export default function Home() {
-  return <DayPage />;
+  return <TwoPage />;
 }

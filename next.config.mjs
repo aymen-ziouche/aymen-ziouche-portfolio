@@ -4,7 +4,7 @@ const nextConfig = {
     // short links for sharing: straight to the right part of the page
     return [
       { source: "/hire", destination: "/#teams", permanent: false },
-      { source: "/build", destination: "/#businesses", permanent: false },
+      { source: "/build", destination: "/#contact", permanent: false },
     ];
   },
 };

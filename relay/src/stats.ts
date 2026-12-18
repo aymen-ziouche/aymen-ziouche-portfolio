@@ -44,7 +44,17 @@ export class Stats extends DurableObject<Env> {
       this.ctx.storage.sql.exec("INSERT INTO ev VALUES(?,?,?,?,?,?,?,?,?,?,?)", now, d, vid, e.p, e.n, e.v === undefined ? null : String(e.v), m.ref, m.src, m.country, m.device, m.browser);
   }
 
+  // Reports scan the event table, so one is reused for a minute whoever asks.
+  private cache = new Map<number, { at: number; r: ReturnType<Stats["build"]> }>();
   async report(days: number) {
+    const hit = this.cache.get(days);
+    if (hit && Date.now() - hit.at < 60_000) return hit.r;
+    const r = this.build(days);
+    this.cache.set(days, { at: Date.now(), r });
+    return r;
+  }
+
+  private build(days: number) {
     const from = day(Date.now() - (days - 1) * 864e5);
     const q = (s: string, ...a: string[]) => this.ctx.storage.sql.exec(s, from, ...a).toArray();
     const top = (col: string, name = "view") => q(`SELECT ${col} k, COUNT(DISTINCT day||vid) n FROM ev WHERE day>=? AND name='${name}' AND ${col}<>'' GROUP BY k ORDER BY n DESC LIMIT 25`);

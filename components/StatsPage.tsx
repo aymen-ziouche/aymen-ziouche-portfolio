@@ -49,9 +49,20 @@ export default function StatsPage() {
       .catch((e) => setErr(e === 401 ? "That link isn't valid any more." : "The stats service didn't answer. Try again."));
   }, [key, days]);
   useEffect(() => {
-    load();
-    const t = setInterval(load, 60_000);
-    return () => clearInterval(t);
+    // Each report reads every stored event, so refresh only while the tab is in view, and rarely.
+    let last = 0;
+    const tick = () => {
+      if (document.visibilityState !== "visible" || Date.now() - last < 5 * 60_000) return;
+      last = Date.now();
+      load();
+    };
+    tick();
+    const t = setInterval(tick, 30_000);
+    document.addEventListener("visibilitychange", tick);
+    return () => {
+      clearInterval(t);
+      document.removeEventListener("visibilitychange", tick);
+    };
   }, [load]);
 
   const people = r?.days.reduce((t, d) => t + d.n, 0) ?? 0;
